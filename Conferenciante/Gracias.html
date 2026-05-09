@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congregación Chacarita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:linear-gradient(135deg,#f8f4ed,#fff8ef,#f3ece2);
+      color:#4b3d31;
+      overflow-x:hidden;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:60px 8%;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:#e8c999;
+      border-radius:50%;
+      top:-180px;
+      right:-120px;
+      filter:blur(120px);
+      opacity:.4;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      width:400px;
+      height:400px;
+      background:#d9b382;
+      border-radius:50%;
+      bottom:-120px;
+      left:-120px;
+      filter:blur(120px);
+      opacity:.3;
+    }
+
+    .container{
+      width:100%;
+      max-width:1300px;
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      gap:50px;
+      align-items:center;
+      position:relative;
+      z-index:2;
+    }
+
+    .text-box{
+      background:rgba(255,255,255,.75);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.5);
+      padding:60px;
+      border-radius:40px;
+      box-shadow:0 20px 50px rgba(0,0,0,.08);
+      animation:fadeUp 1s ease;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:12px 25px;
+      border-radius:50px;
+      background:#f0dcc0;
+      color:#7b5a38;
+      font-size:14px;
+      letter-spacing:2px;
+      margin-bottom:25px;
+      text-transform:uppercase;
+      font-weight:600;
+    }
+
+    h1{
+      font-family:'Cormorant Garamond', serif;
+      font-size:70px;
+      line-height:1;
+      margin-bottom:25px;
+      color:#3e2f24;
+    }
+
+    h1 span{
+      color:#b07a42;
+    }
+
+    .description{
+      font-size:18px;
+      line-height:1.9;
+      color:#5f5145;
+      margin-bottom:35px;
+    }
+
+    .verse{
+      background:linear-gradient(135deg,#f4e1c6,#f7ede0);
+      padding:35px;
+      border-radius:30px;
+      box-shadow:0 10px 30px rgba(0,0,0,.05);
+      margin-bottom:35px;
+      border:1px solid #ecd6b5;
+    }
+
+    .verse p{
+      font-size:28px;
+      font-family:'Cormorant Garamond', serif;
+      line-height:1.5;
+      color:#4b392b;
+    }
+
+    .verse span{
+      display:block;
+      margin-top:18px;
+      font-size:17px;
+      color:#9a6b3e;
+      font-weight:600;
+    }
+
+    .cards{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .card-mini{
+      background:white;
+      padding:18px 22px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,.06);
+      font-weight:500;
+      transition:.4s;
+    }
+
+    .card-mini:hover{
+      transform:translateY(-6px);
+    }
+
+    .image-box{
+      position:relative;
+      animation:fadeRight 1.2s ease;
+    }
+
+    .image-box img{
+      width:100%;
+      height:750px;
+      object-fit:cover;
+      border-radius:40px;
+      box-shadow:0 25px 60px rgba(0,0,0,.18);
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.65),transparent 55%);
+      border-radius:40px;
+    }
+
+    .overlay-text{
+      position:absolute;
+      bottom:50px;
+      left:45px;
+      color:white;
+    }
+
+    .overlay-text h2{
+      font-size:42px;
+      font-family:'Cormorant Garamond', serif;
+      margin-bottom:10px;
+    }
+
+    .overlay-text p{
+      font-size:18px;
+      opacity:.9;
+    }
+
+    .section{
+      padding:80px 8%;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .info-card{
+      background:white;
+      padding:45px 35px;
+      border-radius:35px;
+      box-shadow:0 18px 40px rgba(0,0,0,.07);
+      transition:.5s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .info-card::before{
+      content:'';
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:#f3e0c6;
+      border-radius:50%;
+      top:-70px;
+      right:-70px;
+      opacity:.4;
+    }
+
+    .info-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .icon{
+      font-size:55px;
+      margin-bottom:20px;
+    }
+
+    .info-card h3{
+      font-size:30px;
+      margin-bottom:18px;
+      font-family:'Cormorant Garamond', serif;
+      color:#473528;
+    }
+
+    .info-card p{
+      line-height:1.9;
+      color:#65584c;
+      font-size:17px;
+    }
+
+    .footer-banner{
+      margin:60px 8% 90px;
+      border-radius:45px;
+      overflow:hidden;
+      position:relative;
+      min-height:500px;
+      box-shadow:0 25px 60px rgba(0,0,0,.15);
+    }
+
+    .footer-banner img{
+      position:absolute;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .footer-banner .dark{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.45);
+    }
+
+    .footer-content{
+      position:relative;
+      z-index:2;
+      color:white;
+      padding:80px;
+      max-width:750px;
+    }
+
+    .footer-content h2{
+      font-size:65px;
+      line-height:1;
+      margin-bottom:30px;
+      font-family:'Cormorant Garamond', serif;
+    }
+
+    .footer-content p{
+      font-size:19px;
+      line-height:2;
+      margin-bottom:30px;
+    }
+
+    .footer-content .final-verse{
+      font-size:28px;
+      font-family:'Cormorant Garamond', serif;
+      color:#ffe6b5;
+    }
+
+    footer{
+      text-align:center;
+      padding-bottom:60px;
+    }
+
+    footer h3{
+      font-size:42px;
+      color:#9f6b3b;
+      font-family:'Cormorant Garamond', serif;
+      margin-top:12px;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeRight{
+      from{
+        opacity:0;
+        transform:translateX(60px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    @media(max-width:980px){
+      .container{
+        grid-template-columns:1fr;
+      }
+
+      h1{
+        font-size:52px;
+      }
+
+      .image-box img{
+        height:500px;
+      }
+
+      .footer-content{
+        padding:50px;
+      }
+
+      .footer-content h2{
+        font-size:45px;
+      }
+    }
+
+    @media(max-width:600px){
+      .text-box{
+        padding:35px;
+      }
+
+      h1{
+        font-size:42px;
+      }
+
+      .verse p{
+        font-size:22px;
+      }
+
+      .footer-content{
+        padding:35px;
+      }
+
+      .footer-content h2{
+        font-size:36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="container">
+
+      <div class="text-box">
+        <div class="badge">Congregación Chacarita</div>
+
+        <h1>
+          Gracias por sus <span>hermosas palabras</span>
+        </h1>
+
+        <p class="description">
+          La Congregación Chacarita expresa su más sincero agradecimiento por su visita y por el hermoso discurso compartido con nosotros. 
+          Sus palabras fortalecieron nuestra fe, animaron nuestros corazones y nos ayudaron a recordar las valiosas enseñanzas que Jehová Dios nos deja mediante su Palabra.
+        </p>
+
+        <div class="verse">
+          <p>
+            “Las palabras agradables son un panal de miel,
+            dulces para el alma y curativas para los huesos.”
+          </p>
+          <span>— Proverbios 16:24</span>
+        </div>
+
+        <div class="cards">
+          <div class="card-mini">💛 Gratitud</div>
+          <div class="card-mini">📖 Fe</div>
+          <div class="card-mini">✨ Amor Cristiano</div>
+        </div>
+      </div>
+
+      <div class="image-box">
+        <img src="imagen.png" alt="Discurso">
+        <div class="overlay"></div>
+
+        <div class="overlay-text">
+          <h2>Sigan animándose unos a otros</h2>
+          <p>1 Tesalonicenses 5:11</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid">
+
+      <div class="info-card">
+        <div class="icon">📖</div>
+        <h3>Palabras que edifican</h3>
+        <p>
+          Cada enseñanza compartida nos ayudó a fortalecer nuestra confianza en Jehová y a recordar cuánto nos ama mediante su guía espiritual.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="icon">💛</div>
+        <h3>Gracias sinceras</h3>
+        <p>
+          Agradecemos profundamente el cariño, el tiempo y la dedicación demostrada al compartir un discurso tan edificante y lleno de sabiduría.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="icon">✨</div>
+        <h3>Siga adelante</h3>
+        <p>
+          Deseamos que Jehová continúe bendiciéndolo abundantemente para seguir motivando corazones mediante discursos llenos de amor y esperanza.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="footer-banner">
+    <img src="https://cms-imgp.jw-cdn.org/img/p/2020004/univ/art/2020004_univ_cnt_1_xl.jpg" alt="Congregación">
+    <div class="dark"></div>
+
+    <div class="footer-content">
+      <h2>Un recuerdo muy especial 💛</h2>
+
+      <p>
+        Su ejemplo de humildad, amor y dedicación en el servicio a Jehová inspira a toda nuestra congregación. 
+        Gracias por compartir palabras tan motivadoras que fortalecen nuestra relación con Jehová y nos ayudan a permanecer firmes en la fe.
+      </p>
+
+      <div class="final-verse">
+        “Que todo lo que hagan sea con amor.”<br>
+        — 1 Corintios 16:14
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Con mucho cariño y gratitud</p>
+    <h3>Congregación Chacarita</h3>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.info-card, .card-mini');
+
+    cards.forEach(card => {
+      card.addEventListener('mousemove', () => {
+        card.style.transform = 'translateY(-10px) scale(1.03)';
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+  </script>
+
+</body>
+</html>
